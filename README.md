@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ksenda landing
 
-## Getting Started
+Single-page marketing site for [Ksenda](../app-ksenda) — the multi-tenant cold-email instrument. Static. Deployable to Vercel as a standalone project.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router) + React 19
+- Tailwind CSS v4 (CSS-first `@theme` config in `src/app/globals.css`)
+- shadcn-style primitives: `Button`, `Accordion` (in `src/components/ui/`)
+- Radix UI Accordion + Slot
+- lucide-react icons
+- Geist Sans + Geist Mono via `next/font/google`
+
+## Local dev
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Production build
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The whole site prerenders to a single static `/` route plus auto-generated `icon.png` / `apple-icon.png` from `src/app/`.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this folder to its own repo, **or** point Vercel at the monorepo and set **Root Directory** to `landing/`.
+2. **Framework Preset:** Next.js (auto-detected).
+3. **Build Command:** default (`next build`).
+4. **Output Directory:** default (`.next`).
+5. **Environment variables:** none required.
+   - Optional: set `NEXT_PUBLIC_SITE_URL` to the canonical landing URL (defaults to `https://ksenda.com`). Used for the OG `metadataBase` and the canonical link.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The CTA buttons link to `https://app.ksenda.com/login` and `https://app.ksenda.com/register`. Update them in `src/components/sections/{site-nav,hero,final-cta,site-footer}.tsx` if the app URL changes.
+
+## Where things live
+
+```
+src/
+├── app/
+│   ├── globals.css          design tokens (OKLCH, type, hairlines, motion)
+│   ├── icon.png             favicon (auto-picked up by Next)
+│   ├── apple-icon.png       apple touch icon
+│   ├── layout.tsx           root layout + metadata
+│   └── page.tsx             composes the sections
+├── components/
+│   ├── brand-mark.tsx       K-checkmark image wrapper
+│   ├── sections/            one file per landing section
+│   │   ├── site-nav.tsx
+│   │   ├── hero.tsx
+│   │   ├── pipeline.tsx
+│   │   ├── byok.tsx
+│   │   ├── refusals.tsx
+│   │   ├── pricing.tsx
+│   │   ├── faq.tsx
+│   │   ├── final-cta.tsx
+│   │   └── site-footer.tsx
+│   └── ui/                  shadcn primitives
+│       ├── button.tsx
+│       └── accordion.tsx
+└── lib/
+    └── utils.ts             cn() helper
+```
+
+Copy edits live in their section file. The FAQ list is the array at the top of `src/components/sections/faq.tsx`. The pipeline states are in `src/components/sections/pipeline.tsx`. The five refusals are in `src/components/sections/refusals.tsx`.
+
+## Design context
+
+See `PRODUCT.md` for users, brand voice, anti-references, and strategic principles. The visual identity is dark-only, warm-violet-tinted neutrals, with the brand purple as the only accent. No gradient text, no glass cards, no three-card "How it works" grid.
