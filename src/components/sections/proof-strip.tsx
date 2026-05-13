@@ -13,8 +13,8 @@ export function ProofStrip() {
       aria-label="Built for teams like the ones below"
       className="relative border-b border-[var(--color-line-soft)] bg-[var(--color-canvas)]"
     >
-      <div className="mx-auto max-w-[1180px] px-6 py-16 sm:px-8 sm:py-20">
-        <div className="flex flex-col items-center gap-10">
+      <div className="mx-auto max-w-[1180px] px-6 py-8 sm:px-8 sm:py-10">
+        <div className="flex flex-col items-center gap-7">
           <p className="mono text-[10.5px] uppercase tracking-[0.22em] text-[var(--color-fg-subtle)]">
             Built for teams the shape of
           </p>
