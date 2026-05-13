@@ -58,7 +58,7 @@ export function HeroDraft() {
 
           <p>
             I run Ksenda. We&rsquo;re building it for outbound teams in
-            roughly the shape Acme is at right now &mdash; founders and SDR
+            roughly the shape Acme is at right now, founders and SDR
             leads writing personalized cold emails one at a time, then
             losing the thread when follow-ups stack up. Three things that
             map to what you described:
@@ -81,7 +81,7 @@ export function HeroDraft() {
 
           <p>
             Worth 15 minutes next week to compare notes? Tuesday or Wednesday
-            afternoons US Pacific are open on my end &mdash; I&rsquo;ll work
+            afternoons US Pacific are open on my end, I&rsquo;ll work
             around what&rsquo;s best for you.
           </p>
 
