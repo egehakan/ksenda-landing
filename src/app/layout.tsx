@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -70,6 +71,7 @@ export default function RootLayout({
       <body className="min-h-dvh font-sans antialiased">
         {children}
       </body>
+      <GoogleAnalytics gaId="G-CGX2SX41XP" />
     </html>
   );
 }
