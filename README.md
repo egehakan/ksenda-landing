@@ -73,3 +73,17 @@ Copy edits live in their section file. The FAQ list is the array at the top of `
 ## Design context
 
 See `PRODUCT.md` for users, brand voice, anti-references, and strategic principles. The visual identity is dark-only, warm-violet-tinted neutrals, with the brand purple as the only accent. No gradient text, no glass cards, no three-card "How it works" grid.
+
+## License
+
+The Ksenda landing page is published as **source-available**
+under the [PolyForm Noncommercial 1.0.0](LICENSE) license, so
+the design and copy choices behind the Ksenda brand can be
+studied and learned from.
+
+**Brand assets, logo, the "K" mark, and the literal marketing
+copy are not licensed for reuse** even noncommercially. Do
+not copy this site (or substantially similar adaptations) to
+promote any product or service other than Ksenda.
+
+For commercial use questions, email `hakan@ksenda.com`.

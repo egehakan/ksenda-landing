@@ -1,0 +1,14 @@
+name: Suggestion
+description: Copy edit, design tweak, or new section idea for the landing page.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would you change and why?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Reference / inspiration (optional)

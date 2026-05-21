@@ -1,0 +1,29 @@
+name: Bug report
+description: Something on the landing page is broken or wrong.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What's wrong?
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page / section
+      description: Hero, pricing, FAQ, footer, etc.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser + version
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device / screen size
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or short clip
